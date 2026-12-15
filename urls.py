@@ -1,0 +1,11 @@
+# Loyiha: DRF Swagger (OpenAPI) Hujjatlashtirish va API Testlar
+# Muallif: Saparboyeva Dilnura Maqsud qizi (1004-guruh, 10-sinf)
+
+from django.urls import path
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
+
+urlpatterns = [
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("api/docs/swagger/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+    path("api/docs/redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
+]
